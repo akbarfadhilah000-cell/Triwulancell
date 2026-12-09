@@ -70,6 +70,8 @@ header{padding:16px 0}
 .price s{font-size:.9rem;font-weight:400;color:var(--muted);margin-right:6px}
 .prod .btn{margin-top:auto;text-align:center;padding:12px}
 .prod .body .btn{margin-top:10px}
+.prod .ph{padding:0;overflow:hidden}
+.prod .ph img{width:100%;height:100%;object-fit:cover}
 .hidden{display:none}
 
 /* Daftar poin */
@@ -81,6 +83,9 @@ header{padding:16px 0}
 /* Bukti */
 .proof{display:grid;gap:14px;grid-template-columns:1fr 1fr}
 .proof .ph{aspect-ratio:3/4;background:var(--line);border-radius:12px;display:grid;place-items:center;color:var(--muted);font-weight:600;font-size:.85rem;text-align:center;padding:10px}
+
+.proof .ph{padding:0;overflow:hidden}
+.proof .ph img{width:100%;height:100%;object-fit:contain}
 
 /* Urgensi */
 .urgent{background:var(--ink);color:#fff;border-radius:18px;padding:30px 24px;text-align:center}
@@ -258,11 +263,119 @@ document.querySelectorAll('.tab').forEach(function(t){
 });
 
 // Lacak klik WhatsApp sebagai event "Contact" di Meta Pixel (aktif setelah Pixel dipasang)
-document.querySelectorAll('[data-wa]').forEach(function(a){
-  a.addEventListener('click', function(){
-    try { if (window.fbq) fbq('track', 'Contact'); } catch(e) {}
-  });
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('[data-wa]');
+  if (a) { try { if (window.fbq) fbq('track', 'Contact'); } catch(x) {} }
 });
+
+// ====== KATALOG DARI GOOGLE SHEETS ======
+// Tempel link CSV dari Google Sheets di antara tanda kutip. Kalau kosong, katalog contoh di atas yang tampil.
+var SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRD0A5gRPTA0hSVp4QhSz0Uh82vOt8hQrzn2pcI6lvZiKuhiU87bBc9MHDCQw6lcSDVf1cksAC8QfqX/pub?gid=158171966&single=true&output=csv';
+var WA_NUMBER = '6282164309577';
+
+function parseCSV(t){
+  var rows = [], r = [], c = '', q = false;
+  for (var i = 0; i < t.length; i++) {
+    var ch = t[i];
+    if (q) {
+      if (ch === '"') { if (t[i+1] === '"') { c += '"'; i++; } else q = false; }
+      else c += ch;
+    }
+    else if (ch === '"') q = true;
+    else if (ch === ',') { r.push(c); c = ''; }
+    else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && t[i+1] === '\n') i++;
+      r.push(c); c = ''; rows.push(r); r = [];
+    }
+    else c += ch;
+  }
+  if (c !== '' || r.length) { r.push(c); rows.push(r); }
+  return rows;
+}
+function rupiah(v){
+  v = (v || '').trim();
+  var d = v.replace(/[^\d]/g, '');
+  return (d && /^(rp)?[\s\d.,]+$/i.test(v)) ? 'Rp ' + Number(d).toLocaleString('id-ID') : v;
+}
+// Terima link Google Drive, URL gambar biasa, atau nama file di GitHub
+function imgUrl(v){
+  v = (v || '').trim();
+  var m = v.match(/drive\.google\.com\/file\/d\/([\w-]+)/) || v.match(/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([\w-]+)/);
+  return m ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1000' : v;
+}
+function el(tag, cls, txt){
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (txt !== undefined) e.textContent = txt;
+  return e;
+}
+function renderProducts(rows){
+  var head = rows.shift().map(function(h){ return h.trim().toLowerCase(); });
+  var items = [];
+  rows.forEach(function(r){
+    var o = {};
+    head.forEach(function(h, i){ o[h] = (r[i] || '').trim(); });
+    var st = (o.status || '').toLowerCase();
+    if (!o.nama || st === 'habis' || st === 'terjual') return;
+    items.push(o);
+  });
+  if (!items.length) return;
+  var grid = document.querySelector('.grid');
+  grid.innerHTML = '';
+  items.forEach(function(o){
+    var type = (o.tipe || '').toLowerCase() === 'second' ? 'second' : 'baru';
+    var a = el('article', 'prod'); a.dataset.type = type;
+    var ph = el('div', 'ph');
+    if (o.foto) { var im = el('img'); im.src = imgUrl(o.foto); im.alt = o.nama; im.loading = 'lazy'; ph.appendChild(im); }
+    else ph.textContent = 'Foto menyusul';
+    var b = el('div', 'body');
+    b.appendChild(el('span', 'tag ' + type, type === 'second' ? 'SECOND' : 'BARU SEGEL'));
+    b.appendChild(el('h3', '', o.nama));
+    if (o.spek) b.appendChild(el('p', 'spec', o.spek));
+    var p = el('p', 'price');
+    if (o.harga_coret) p.appendChild(el('s', '', rupiah(o.harga_coret)));
+    p.appendChild(document.createTextNode(rupiah(o.harga)));
+    b.appendChild(p);
+    var btn = el('a', 'btn', 'Tanya unit ini');
+    btn.setAttribute('data-wa', '');
+    btn.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent('Halo Triwulansel, saya tertarik ' + o.nama + ' (' + (type === 'second' ? 'second' : 'baru') + ')');
+    b.appendChild(btn);
+    a.appendChild(ph); a.appendChild(b); grid.appendChild(a);
+  });
+  var act = document.querySelector('.tab[aria-pressed="true"]');
+  if (act) act.click();
+}
+if (SHEET_CSV_URL) {
+  fetch(SHEET_CSV_URL)
+    .then(function(r){ return r.text(); })
+    .then(function(t){ renderProducts(parseCSV(t)); })
+    .catch(function(){});
+}
+
+// ====== TESTIMONI DARI GOOGLE SHEETS (tab kedua) ======
+// Tempel link CSV tab "testimoni". Kolom: foto, keterangan. Kalau kosong, kotak contoh di atas yang tampil.
+var TESTI_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRD0A5gRPTA0hSVp4QhSz0Uh82vOt8hQrzn2pcI6lvZiKuhiU87bBc9MHDCQw6lcSDVf1cksAC8QfqX/pub?gid=1108166143&single=true&output=csv';
+if (TESTI_CSV_URL) {
+  fetch(TESTI_CSV_URL)
+    .then(function(r){ return r.text(); })
+    .then(function(t){
+      var rows = parseCSV(t);
+      var head = rows.shift().map(function(h){ return h.trim().toLowerCase(); });
+      var fi = head.indexOf('foto'), ki = head.indexOf('keterangan');
+      var frag = document.createDocumentFragment(), n = 0;
+      rows.forEach(function(r){
+        var f = (r[fi] || '').trim();
+        if (!f) return;
+        var d = el('div', 'ph'), im = el('img');
+        im.src = imgUrl(f);
+        im.alt = (r[ki] || '').trim() || 'Testimoni pembeli Triwulansel';
+        im.loading = 'lazy';
+        d.appendChild(im); frag.appendChild(d); n++;
+      });
+      if (n) { var box = document.querySelector('.proof'); box.innerHTML = ''; box.appendChild(frag); }
+    })
+    .catch(function(){});
+}
 </script>
 </body>
 </html>
