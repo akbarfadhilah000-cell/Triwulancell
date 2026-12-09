@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triwulancell | iPhone Original Baru &amp; Second, Garansi Jelas</title>
+<meta name="description" content="[ISI: deskripsi singkat untuk Google dan preview link]">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+
+<!-- META PIXEL: tempel kode Pixel dari Facebook Events Manager di sini -->
+
+<style>
+:root{
+  --ink:#10192e;
+  --paper:#f6f5f1;
+  --card:#ffffff;
+  --line:#dedbd2;
+  --blue:#2450ff;
+  --wa:#1faa59;
+  --warn:#c4411c;
+  --muted:#5a6275;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;font-size:16px;padding-bottom:84px}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+section{padding:44px 0;border-top:1px solid var(--line)}
+h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2;font-weight:800;margin-bottom:18px;letter-spacing:-.01em}
+p.lead{color:var(--muted);max-width:60ch;margin-top:14px}
+
+.btn{display:inline-block;background:var(--wa);color:#fff;font-weight:800;text-decoration:none;padding:15px 26px;border-radius:12px;font-size:1.02rem}
+.btn:hover{filter:brightness(.93)}
+.btn.alt{background:var(--ink)}
+
+/* Header */
+header{padding:16px 0}
+.brand{font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+.brand span{color:var(--blue)}
+
+/* Hero */
+.hero{padding:28px 0 48px;border-top:0}
+.hero-grid{display:grid;gap:28px;align-items:center}
+.hero-img{aspect-ratio:4/3;background:var(--line);border-radius:18px;display:grid;place-items:center;color:var(--muted);font-weight:600;text-align:center;padding:16px}
+.hero-img{padding:0;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero .btn{margin-top:22px}
+.mini{font-size:.88rem;color:var(--muted);margin-top:12px}
+
+/* Katalog */
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tab{font:inherit;font-weight:600;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:9px 18px;border-radius:999px;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--ink);color:#fff}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.prod .ph{aspect-ratio:1/1;background:var(--line);display:grid;place-items:center;color:var(--muted);font-weight:600;font-size:.9rem;text-align:center;padding:10px}
+.prod .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{align-self:flex-start;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:6px}
+.tag.baru{background:var(--blue);color:#fff}
+.tag.second{background:#ffe9c7;color:#7a4b00}
+.prod h3{font-size:1.1rem;font-weight:800}
+.spec{font-size:.9rem;color:var(--muted)}
+.price{font-size:1.3rem;font-weight:800;margin-top:4px}
+.price s{font-size:.9rem;font-weight:400;color:var(--muted);margin-right:6px}
+.prod .btn{margin-top:auto;text-align:center;padding:12px}
+.prod .body .btn{margin-top:10px}
+.prod .ph{padding:0;overflow:hidden}
+.prod .ph img{width:100%;height:100%;object-fit:cover}
+.hidden{display:none}
+
+/* Daftar poin */
+.points{display:grid;gap:14px;list-style:none}
+.points li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.points strong{display:block;margin-bottom:2px}
+.points span{color:var(--muted);font-size:.95rem}
+
+/* Bukti */
+.proof{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.proof .ph{aspect-ratio:3/4;background:var(--line);border-radius:12px;display:grid;place-items:center;color:var(--muted);font-weight:600;font-size:.85rem;text-align:center;padding:10px}
+
+.proof .ph{padding:0;overflow:hidden}
+.proof .ph img{width:100%;height:100%;object-fit:contain}
+
+/* Urgensi */
+.urgent{background:var(--ink);color:#fff;border-radius:18px;padding:30px 24px;text-align:center}
+.urgent h2{margin-bottom:8px}
+.urgent p{color:#c9cfdd;margin-bottom:18px}
+
+/* FAQ */
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer}
+details p{margin-top:10px;color:var(--muted)}
+
+/* Footer */
+footer{padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+footer .brand{color:var(--ink);margin-bottom:8px}
+
+/* Tombol WA melayang */
+.float{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(246,245,241,.96);border-top:1px solid var(--line);z-index:20}
+.float .btn{display:block;text-align:center;max-width:520px;margin:0 auto}
+
+@media(min-width:720px){
+  .hero-grid{grid-template-columns:1.1fr .9fr}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .points{grid-template-columns:1fr 1fr}
+  .proof{grid-template-columns:repeat(4,1fr)}
+  body{padding-bottom:84px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap"><div class="brand">Triwulan<span>cell</span></div></div>
+</header>
+
+<!-- HERO -->
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>iPhone Original, Garansi Jelas, Mulai dari Rp 1 Juta</h1>
+      <p class="lead">Tersedia unit baru segel dan second terawat, dicek dulu sebelum dikirim.</p>
+      <a class="btn" href="https://wa.me/6282164309577?text=Halo%20Triwulancell%2C%20saya%20mau%20tanya%20iPhone" data-wa>Chat WhatsApp Sekarang</a>
+      <p class="mini">Fast respon. Bisa tanya stok, kondisi unit, dan cicilan.</p>
+    </div>
+    <div class="hero-img"><img src="IMG_0115.JPG" alt="iPhone original di Triwulancell" fetchpriority="high"></div>
+  </div>
+</section>
+
+<!-- KATALOG -->
+<section id="katalog">
+  <div class="wrap">
+    <h2>Pilih iPhone-mu</h2>
+    <div class="tabs" role="group" aria-label="Filter produk">
+      <button class="tab" data-f="all" aria-pressed="true">Semua</button>
+      <button class="tab" data-f="baru" aria-pressed="false">Baru segel</button>
+      <button class="tab" data-f="second" aria-pressed="false">Second</button>
+    </div>
+
+    <div class="grid">
+      <!-- SALIN BLOK article INI UNTUK TIAP PRODUK. data-type: baru atau second -->
+      <article class="prod" data-type="baru">
+        <div class="ph">[FOTO UNIT]</div>
+        <div class="body">
+          <span class="tag baru">BARU SEGEL</span>
+          <h3>iPhone [TIPE] [KAPASITAS]</h3>
+          <p class="spec">[Warna] • [Garansi resmi / garansi toko]</p>
+          <p class="price"><s>Rp [HARGA CORET]</s>Rp [HARGA]</p>
+          <a class="btn" href="https://wa.me/6282164309577?text=Halo%20Triwulancell%2C%20saya%20tertarik%20iPhone%20%5BTIPE%5D%20baru" data-wa>Tanya unit ini</a>
+        </div>
+      </article>
+
+      <article class="prod" data-type="second">
+        <div class="ph">[FOTO ASLI UNIT]</div>
+        <div class="body">
+          <span class="tag second">SECOND</span>
+          <h3>iPhone [TIPE] [KAPASITAS]</h3>
+          <p class="spec">Battery health [XX]% • [Minus pemakaian] • [Fullset / unit saja]</p>
+          <p class="price">Rp [HARGA]</p>
+          <a class="btn" href="https://wa.me/6282164309577?text=Halo%20Triwulancell%2C%20saya%20tertarik%20iPhone%20%5BTIPE%5D%20second" data-wa>Tanya unit ini</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- KENAPA BELI DI SINI -->
+<section>
+  <div class="wrap">
+    <h2>Kenapa beli di Triwulancell</h2>
+    <ul class="points">
+      <li><strong>Unit dicek dulu</strong><span>Setiap unit diperiksa fungsi, kondisi fisik, dan kelengkapannya sebelum dikirim agar siap pakai.</span></li>
+      <li><strong>Harga bersaing</strong><span>Penawaran harga transparan dan kompetitif sesuai kondisi serta spesifikasi unit.</span></li>
+      <li><strong>Pengiriman cepat</strong><span>Proses pengemasan dan pengiriman rapi serta cepat ke berbagai tujuan.</span></li>
+      <li><strong>Cicilan tersedia</strong><span>Tersedia opsi pembayaran bertahap/cicilan sesuai ketentuan yang berlaku.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- BUKTI KEPERCAYAAN -->
+<section>
+  <div class="wrap">
+    <h2>Dipercaya pembeli</h2>
+    <div class="proof">
+      <div class="ph">[TESTIMONI 1]</div>
+      <div class="ph">[TESTIMONI 2]</div>
+      <div class="ph">[FOTO SERAH TERIMA]</div>
+      <div class="ph">[FOTO PENGIRIMAN]</div>
+    </div>
+  </div>
+</section>
+
+<!-- JAMINAN -->
+<section>
+  <div class="wrap">
+    <h2>Jaminan belanja aman</h2>
+    <ul class="points">
+      <li><strong>Garansi unit baru</strong><span>Garansi resmi sesuai ketentuan brand (dan/atau garansi toko) sejak tanggal pembelian</span></li>
+      <li><strong>Garansi unit second</strong><span>Garansi toko sesuai kesepakatan nota/ketentuan, mencakup fungsi utama unit (tidak termasuk human error, cairan, jatuh, atau segel rusak)</span></li>
+      <li><strong>Cek IMEI</strong><span>Pembeli bisa mengecek kesesuaian IMEI unit di perangkat, pengaturan, dan dus/nota sebelum transaksi selesai</span></li>
+      <li><strong>Pembayaran aman</strong><span>Transaksi jelas melalui transfer bank/rekening resmi, COD sesuai kesepakatan, atau metode pembayaran aman lainnya</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- URGENSI -->
+<section>
+  <div class="wrap">
+    <div class="urgent">
+      <h2>Promo atau stok terbatas</h2>
+      <p>Unit second hanya satu per tipe. Siapa cepat dia dapat.</p>
+      <a class="btn" href="https://wa.me/6282164309577?text=Halo%20Triwulancell%2C%20saya%20mau%20ambil%20promo" data-wa>Amankan unitmu lewat WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <h2>Pertanyaan yang sering muncul</h2>
+    <details><summary>Apakah barangnya original?</summary><p>Setiap unit yang dijual merupakan produk original sesuai spesifikasi dan deskripsi yang tercantum, serta dapat dicek langsung kesesuaian IMEI dan kondisinya.</p></details>
+    <details><summary>Apa bedanya unit baru dan second?</summary><p>Unit baru adalah perangkat gres/tersegel sesuai ketentuan pabrikan, sedangkan unit second adalah perangkat bekas pakai yang sudah melalui pengecekan fungsi dan kondisi fisik sebelum ditawarkan.</p></details>
+    <details><summary>Bagaimana garansinya?</summary><p>Unit baru mengikuti ketentuan garansi resmi dan/atau toko, sementara unit second mendapatkan garansi toko sesuai kesepakatan nota untuk fungsi utama (tidak termasuk human error, jatuh, terkena cairan, atau segel rusak).</p></details>
+    <details><summary>Bisa retur kalau tidak cocok?</summary><p>Retur atau penukaran hanya berlaku sesuai syarat dan ketentuan toko (misalnya kendala fungsi tertentu yang terbukti saat masa garansi/pengecekan, dengan kelengkapan dan segel masih utuh, serta menyertakan video unboxing tanpa jeda untuk pengiriman).</p></details>
+    <details><summary>Cara bayarnya bagaimana?</summary><p>Pembayaran dapat dilakukan melalui transfer bank/rekening resmi, metode pembayaran digital/e-wallet, atau COD/pembayaran langsung sesuai kesepakatan.</p></details>
+    <details><summary>Berapa ongkos kirim dan lama pengiriman?</summary><p>Ongkos kirim menyesuaikan jarak, berat/asuransi paket, dan ekspedisi yang dipilih, sedangkan lama pengiriman bergantung pada lokasi tujuan serta jadwal pickup/pengiriman kurir. Dan biasanya free ongkir se Indonesia</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">Triwulancell</div>
+    <p>WhatsApp: <a href="https://wa.me/6282164309577" data-wa>0821 6430 9577</a></p>
+    <p>ITC FATMAWATI, Lt. Dasar no.48, Jl. ITC Fatmawati Jl. RS. Fatmawati Raya No.1, RT.1/RW.5, Cipete Utara, Kec. Kby. Baru, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12150</p>
+    <p>11.00 - 21.00</p>
+    <p>@officialtriwulancell</p>
+  </div>
+</footer>
+
+<!-- Tombol WhatsApp melayang -->
+<div class="float">
+  <a class="btn" href="https://wa.me/6282164309577?text=Halo%20Triwulancell%2C%20saya%20mau%20tanya%20iPhone" data-wa>Chat WhatsApp: 0821 6430 9577</a>
+</div>
+
+<script>
+// Filter katalog
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click', function(){
+    var f = t.dataset.f;
+    document.querySelectorAll('.tab').forEach(function(x){ x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
+    document.querySelectorAll('.prod').forEach(function(p){
+      p.classList.toggle('hidden', f !== 'all' && p.dataset.type !== f);
+    });
+  });
+});
+
+// Lacak klik WhatsApp sebagai event "Contact" di Meta Pixel (aktif setelah Pixel dipasang)
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('[data-wa]');
+  if (a) { try { if (window.fbq) fbq('track', 'Contact'); } catch(x) {} }
+});
+
+// ====== KATALOG DARI GOOGLE SHEETS ======
+// Tempel link CSV dari Google Sheets di antara tanda kutip. Kalau kosong, katalog contoh di atas yang tampil.
+var SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRD0A5gRPTA0hSVp4QhSz0Uh82vOt8hQrzn2pcI6lvZiKuhiU87bBc9MHDCQw6lcSDVf1cksAC8QfqX/pub?gid=158171966&single=true&output=csv';
+var WA_NUMBER = '6282164309577';
+
+function parseCSV(t){
+  var rows = [], r = [], c = '', q = false;
+  for (var i = 0; i < t.length; i++) {
+    var ch = t[i];
+    if (q) {
+      if (ch === '"') { if (t[i+1] === '"') { c += '"'; i++; } else q = false; }
+      else c += ch;
+    }
+    else if (ch === '"') q = true;
+    else if (ch === ',') { r.push(c); c = ''; }
+    else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && t[i+1] === '\n') i++;
+      r.push(c); c = ''; rows.push(r); r = [];
+    }
+    else c += ch;
+  }
+  if (c !== '' || r.length) { r.push(c); rows.push(r); }
+  return rows;
+}
+function rupiah(v){
+  v = (v || '').trim();
+  var d = v.replace(/[^\d]/g, '');
+  return (d && /^(rp)?[\s\d.,]+$/i.test(v)) ? 'Rp ' + Number(d).toLocaleString('id-ID') : v;
+}
+// Terima link Google Drive, URL gambar biasa, atau nama file di GitHub
+function imgUrl(v){
+  v = (v || '').trim();
+  var m = v.match(/drive\.google\.com\/file\/d\/([\w-]+)/) || v.match(/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([\w-]+)/);
+  return m ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1000' : v;
+}
+function el(tag, cls, txt){
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (txt !== undefined) e.textContent = txt;
+  return e;
+}
+function renderProducts(rows){
+  var head = rows.shift().map(function(h){ return h.trim().toLowerCase(); });
+  var items = [];
+  rows.forEach(function(r){
+    var o = {};
+    head.forEach(function(h, i){ o[h] = (r[i] || '').trim(); });
+    var st = (o.status || '').toLowerCase();
+    if (!o.nama || st === 'habis' || st === 'terjual') return;
+    items.push(o);
+  });
+  if (!items.length) return;
+  var grid = document.querySelector('.grid');
+  grid.innerHTML = '';
+  items.forEach(function(o){
+    var type = (o.tipe || '').toLowerCase() === 'second' ? 'second' : 'baru';
+    var a = el('article', 'prod'); a.dataset.type = type;
+    var ph = el('div', 'ph');
+    if (o.foto) { var im = el('img'); im.src = imgUrl(o.foto); im.alt = o.nama; im.loading = 'lazy'; ph.appendChild(im); }
+    else ph.textContent = 'Foto menyusul';
+    var b = el('div', 'body');
+    b.appendChild(el('span', 'tag ' + type, type === 'second' ? 'SECOND' : 'BARU SEGEL'));
+    b.appendChild(el('h3', '', o.nama));
+    if (o.spek) b.appendChild(el('p', 'spec', o.spek));
+    var p = el('p', 'price');
+    if (o.harga_coret) p.appendChild(el('s', '', rupiah(o.harga_coret)));
+    p.appendChild(document.createTextNode(rupiah(o.harga)));
+    b.appendChild(p);
+    var btn = el('a', 'btn', 'Tanya unit ini');
+    btn.setAttribute('data-wa', '');
+    btn.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent('Halo Triwulancell, saya tertarik ' + o.nama + ' (' + (type === 'second' ? 'second' : 'baru') + ')');
+    b.appendChild(btn);
+    a.appendChild(ph); a.appendChild(b); grid.appendChild(a);
+  });
+  var act = document.querySelector('.tab[aria-pressed="true"]');
+  if (act) act.click();
+}
+if (SHEET_CSV_URL) {
+  fetch(SHEET_CSV_URL)
+    .then(function(r){ return r.text(); })
+    .then(function(t){ renderProducts(parseCSV(t)); })
+    .catch(function(){});
+}
+
+// ====== TESTIMONI DARI GOOGLE SHEETS (tab kedua) ======
+// Tempel link CSV tab "testimoni". Kolom: foto, keterangan. Kalau kosong, kotak contoh di atas yang tampil.
+var TESTI_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRD0A5gRPTA0hSVp4QhSz0Uh82vOt8hQrzn2pcI6lvZiKuhiU87bBc9MHDCQw6lcSDVf1cksAC8QfqX/pub?gid=1108166143&single=true&output=csv';
+if (TESTI_CSV_URL) {
+  fetch(TESTI_CSV_URL)
+    .then(function(r){ return r.text(); })
+    .then(function(t){
+      var rows = parseCSV(t);
+      var head = rows.shift().map(function(h){ return h.trim().toLowerCase(); });
+      var fi = head.indexOf('foto'), ki = head.indexOf('keterangan');
+      var frag = document.createDocumentFragment(), n = 0;
+      rows.forEach(function(r){
+        var f = (r[fi] || '').trim();
+        if (!f) return;
+        var d = el('div', 'ph'), im = el('img');
+        im.src = imgUrl(f);
+        im.alt = (r[ki] || '').trim() || 'Testimoni pembeli Triwulancell';
+        im.loading = 'lazy';
+        d.appendChild(im); frag.appendChild(d); n++;
+      });
+      if (n) { var box = document.querySelector('.proof'); box.innerHTML = ''; box.appendChild(frag); }
+    })
+    .catch(function(){});
+}
+</script>
+</body>
+</html>
